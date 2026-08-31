@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Kkkonrad_PickupPoint::css/pickup-point.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Kkkonrad\PickupPoint\Block\PickupConfig"
+                   name="kkkonrad.pickup.config"
+                   template="Kkkonrad_PickupPoint::pickup-config.phtml"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

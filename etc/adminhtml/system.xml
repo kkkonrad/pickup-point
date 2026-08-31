@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Backend/etc/system_file.xsd">
+    <system>
+        <tab id="kkkonrad" translate="label" sortOrder="999998">
+            <label>Kkkonrad</label>
+        </tab>
+        <section id="kkkonrad_pickup" translate="label" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Pickup Point (Punkt odbioru)</label>
+            <tab>kkkonrad</tab>
+            <resource>Kkkonrad_PickupPoint::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="active" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Pickup Point Delivery?</label>
+                    <comment>Włącza przewoźnika "Odbiór w punkcie" i jego metody. Bez tego żaden slot nie pojawi się w checkoutcie.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <config_path>carriers/kkkonrad_pickup/active</config_path>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Carrier Title</label>
+                    <comment>Nazwa grupy metod widoczna w checkoutcie (np. "Odbiór w punkcie").</comment>
+                    <config_path>carriers/kkkonrad_pickup/title</config_path>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="map_api_key" translate="label comment" type="obscure" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Map API Key (global)</label>
+                    <comment><![CDATA[Klucz API mapy furgonetka.pl. Uzyskasz go rejestrując klienta mapy i podając dozwolone domeny. Dok.: https://furgonetka.pl/api/mapa. Można nadpisać osobno dla każdej metody poniżej.]]></comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="debug" translate="label comment" type="select" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Debug Logging?</label>
+                    <comment>Zapisuje dodatkowe logi wyboru punktu do var/log.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+            </group>
+            <group id="slot_1" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Delivery Method 1</label>
+                <comment>Przykładowo: Paczkomaty InPost (courierServices = inpost, typ = paczkomat).</comment>
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Method?</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Method Title</label>
+                    <comment>Nazwa metody widoczna dla klienta.</comment>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="price" translate="label comment" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Price</label>
+                    <comment>Stała cena dostawy dla tej metody.</comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="courier_services" translate="label comment" type="multiselect" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Carriers on Map (courierServices)</label>
+                    <comment>Którzy przewoźnicy mają się pojawić na mapie tej metody. Pusto = wszyscy domyślni.</comment>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\CourierServices</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="service_types" translate="label comment" type="multiselect" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Point Types (availableServiceTypes)</label>
+                    <comment>Typy punktów widoczne na mapie: paczkomaty i/lub punkty obsługi.</comment>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\ServiceType</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="point_types_filter" translate="label comment" type="multiselect" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Extra Point Filter (pointTypesFilter)</label>
+                    <comment>Dodatkowe filtry mapy (opcjonalnie).</comment>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\PointTypeFilter</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="map_api_key" translate="label comment" type="obscure" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Map API Key (override)</label>
+                    <comment>Opcjonalnie – nadpisuje globalny klucz API mapy dla tej metody.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sort Order</label>
+                    <validate>validate-number</validate>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="sallowspecific" translate="label" type="select" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Applicable Countries</label>
+                    <source_model>Magento\Shipping\Model\Config\Source\Allspecificcountries</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Specific Countries</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends><field id="active">1</field><field id="sallowspecific">1</field></depends>
+                </field>
+            </group>
+            <group id="slot_2" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Delivery Method 2</label>
+                <comment>Przykładowo: ORLEN Paczka (courierServices = orlen, typ = punkt obsługi).</comment>
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Method?</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Method Title</label>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="price" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Price</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="courier_services" translate="label" type="multiselect" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Carriers on Map (courierServices)</label>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\CourierServices</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="service_types" translate="label" type="multiselect" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Point Types (availableServiceTypes)</label>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\ServiceType</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="point_types_filter" translate="label" type="multiselect" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Extra Point Filter (pointTypesFilter)</label>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\PointTypeFilter</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="map_api_key" translate="label" type="obscure" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Map API Key (override)</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sort Order</label>
+                    <validate>validate-number</validate>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="sallowspecific" translate="label" type="select" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Applicable Countries</label>
+                    <source_model>Magento\Shipping\Model\Config\Source\Allspecificcountries</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Specific Countries</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends><field id="active">1</field><field id="sallowspecific">1</field></depends>
+                </field>
+            </group>
+            <group id="slot_3" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Delivery Method 3</label>
+                <comment>Dowolny przewoźnik / mieszana mapa – ustaw wg potrzeb.</comment>
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Method?</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Method Title</label>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="price" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Price</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="courier_services" translate="label" type="multiselect" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Carriers on Map (courierServices)</label>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\CourierServices</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="service_types" translate="label" type="multiselect" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Point Types (availableServiceTypes)</label>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\ServiceType</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="point_types_filter" translate="label" type="multiselect" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Extra Point Filter (pointTypesFilter)</label>
+                    <source_model>Kkkonrad\PickupPoint\Model\Config\Source\PointTypeFilter</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="map_api_key" translate="label" type="obscure" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Map API Key (override)</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sort Order</label>
+                    <validate>validate-number</validate>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="sallowspecific" translate="label" type="select" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Applicable Countries</label>
+                    <source_model>Magento\Shipping\Model\Config\Source\Allspecificcountries</source_model>
+                    <depends><field id="active">1</field></depends>
+                </field>
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ship to Specific Countries</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends><field id="active">1</field><field id="sallowspecific">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

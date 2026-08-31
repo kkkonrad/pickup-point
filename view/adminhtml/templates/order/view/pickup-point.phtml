@@ -1,0 +1,26 @@
+<?php
+/** @var \Kkkonrad\PickupPoint\Block\Adminhtml\Order\View\PickupPoint $block */
+?>
+<?php if ($block->hasPickupPoint()): ?>
+    <section class="admin__page-section kkkonrad-pickup-point-order">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Punkt odbioru')) ?></span>
+        </div>
+        <table class="admin__table-secondary">
+            <tbody>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Nazwa')) ?></th>
+                    <td><?= $block->escapeHtml($block->getPointName()) ?></td>
+                </tr>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Typ / przewoźnik')) ?></th>
+                    <td><?= $block->escapeHtml($block->getPointType()) ?></td>
+                </tr>
+                <tr>
+                    <th><?= $block->escapeHtml(__('Kod punktu')) ?></th>
+                    <td><?= $block->escapeHtml($block->getPointCode()) ?></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+<?php endif; ?>

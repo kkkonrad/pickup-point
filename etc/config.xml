@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kkkonrad_pickup>
+            <general>
+                <debug>0</debug>
+            </general>
+            <slot_1>
+                <active>0</active>
+                <title>Paczkomat InPost</title>
+                <price>0</price>
+                <courier_services>inpost</courier_services>
+                <service_types>parcel_machine</service_types>
+                <sort_order>10</sort_order>
+                <sallowspecific>0</sallowspecific>
+            </slot_1>
+            <slot_2>
+                <active>0</active>
+                <title>ORLEN Paczka</title>
+                <price>0</price>
+                <courier_services>orlen</courier_services>
+                <service_types>service_point</service_types>
+                <sort_order>20</sort_order>
+                <sallowspecific>0</sallowspecific>
+            </slot_2>
+            <slot_3>
+                <active>0</active>
+                <title>Punkt odbioru</title>
+                <price>0</price>
+                <courier_services></courier_services>
+                <service_types>parcel_machine,service_point</service_types>
+                <sort_order>30</sort_order>
+                <sallowspecific>0</sallowspecific>
+            </slot_3>
+        </kkkonrad_pickup>
+        <carriers>
+            <kkkonrad_pickup>
+                <active>0</active>
+                <model>Kkkonrad\PickupPoint\Model\Carrier\PickupPoint</model>
+                <title>Odbiór w punkcie</title>
+                <sallowspecific>0</sallowspecific>
+                <sort_order>15</sort_order>
+            </kkkonrad_pickup>
+        </carriers>
+    </default>
+</config>

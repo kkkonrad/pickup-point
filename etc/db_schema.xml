@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!--
+        Pola punktu odbioru. Kod i typ świadomie w osobnych kolumnach, aby w przyszłości łatwo
+        było integrować się z różnymi API kurierów. kk_pickup_point_data przechowuje surowy
+        obiekt punktu z mapy furgonetka.pl (JSON) na potrzeby przyszłych rozszerzeń.
+    -->
+    <table name="quote_address" resource="checkout" engine="innodb" comment="Sales Flat Quote Address">
+        <column xsi:type="varchar" name="kk_pickup_point_code" nullable="true" length="64" comment="Kkkonrad Pickup Point Code"/>
+        <column xsi:type="varchar" name="kk_pickup_point_type" nullable="true" length="64" comment="Kkkonrad Pickup Point Type/Carrier"/>
+        <column xsi:type="varchar" name="kk_pickup_point_name" nullable="true" length="255" comment="Kkkonrad Pickup Point Name"/>
+        <column xsi:type="text" name="kk_pickup_point_data" nullable="true" comment="Kkkonrad Pickup Point Raw Data (JSON)"/>
+    </table>
+    <table name="sales_order" resource="sales" engine="innodb" comment="Sales Flat Order">
+        <column xsi:type="varchar" name="kk_pickup_point_code" nullable="true" length="64" comment="Kkkonrad Pickup Point Code"/>
+        <column xsi:type="varchar" name="kk_pickup_point_type" nullable="true" length="64" comment="Kkkonrad Pickup Point Type/Carrier"/>
+        <column xsi:type="varchar" name="kk_pickup_point_name" nullable="true" length="255" comment="Kkkonrad Pickup Point Name"/>
+        <column xsi:type="text" name="kk_pickup_point_data" nullable="true" comment="Kkkonrad Pickup Point Raw Data (JSON)"/>
+    </table>
+</schema>

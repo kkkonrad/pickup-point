@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <!--
+            Widget mapy furgonetka.pl (map.js) dociąga zależności z zewnętrznych CDN-ów:
+            - maplibre-gl (JS + CSS) z unpkg.com,
+            - simple-scrollbar (JS + CSS) z cdn.jsdelivr.net,
+            a maplibre renderuje kafle w web-workerze (blob:) i pobiera je z serwerów kafli.
+        -->
+        <policy id="script-src">
+            <values>
+                <value id="furgonetka" type="host">*.furgonetka.pl</value>
+                <value id="furgonetka_root" type="host">furgonetka.pl</value>
+                <value id="unpkg" type="host">unpkg.com</value>
+                <value id="jsdelivr" type="host">cdn.jsdelivr.net</value>
+                <value id="blob" type="host">blob:</value>
+            </values>
+        </policy>
+        <policy id="style-src">
+            <values>
+                <value id="furgonetka" type="host">*.furgonetka.pl</value>
+                <value id="furgonetka_root" type="host">furgonetka.pl</value>
+                <value id="unpkg" type="host">unpkg.com</value>
+                <value id="jsdelivr" type="host">cdn.jsdelivr.net</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="furgonetka" type="host">*.furgonetka.pl</value>
+                <value id="furgonetka_root" type="host">furgonetka.pl</value>
+                <value id="unpkg" type="host">unpkg.com</value>
+                <value id="jsdelivr" type="host">cdn.jsdelivr.net</value>
+                <value id="data" type="host">data:</value>
+                <value id="blob" type="host">blob:</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="furgonetka" type="host">*.furgonetka.pl</value>
+                <value id="furgonetka_root" type="host">furgonetka.pl</value>
+                <value id="osm" type="host">*.tile.openstreetmap.org</value>
+                <value id="data" type="host">data:</value>
+                <value id="blob" type="host">blob:</value>
+            </values>
+        </policy>
+        <policy id="font-src">
+            <values>
+                <value id="furgonetka" type="host">*.furgonetka.pl</value>
+                <value id="furgonetka_root" type="host">furgonetka.pl</value>
+                <value id="unpkg" type="host">unpkg.com</value>
+                <value id="jsdelivr" type="host">cdn.jsdelivr.net</value>
+                <value id="data" type="host">data:</value>
+            </values>
+        </policy>
+        <policy id="worker-src">
+            <values>
+                <value id="blob" type="host">blob:</value>
+            </values>
+        </policy>
+        <policy id="child-src">
+            <values>
+                <value id="blob" type="host">blob:</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="furgonetka" type="host">*.furgonetka.pl</value>
+                <value id="furgonetka_root" type="host">furgonetka.pl</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

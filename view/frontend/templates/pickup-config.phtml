@@ -1,0 +1,37 @@
+<?php
+/**
+ * Konfiguracja + panel wyboru punktu odbioru. Wspólny dla standardowego checkoutu Magento
+ * oraz Kkkonrad_Fastcheckout. Panel jest klonowany i wstrzykiwany przez JS bezpośrednio przy
+ * wybranej metodzie dostawy (wiersz tabeli / karta metody).
+ *
+ * @var \Kkkonrad\PickupPoint\Block\PickupConfig $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if (!$block->isActive()) {
+    return;
+}
+?>
+<div id="kkkonrad-pickup-fc-data"
+     data-config="<?= $escaper->escapeHtmlAttr($block->getConfigJson()) ?>"
+     hidden></div>
+
+<template id="kkkonrad-pickup-fc-template">
+    <div id="kkkonrad-pickup-fc-panel" class="kkkonrad-pickup-point">
+        <div data-kkkonrad-pickup-summary class="kkkonrad-pickup-point__selected" hidden>
+            <span class="kkkonrad-pickup-point__label"><?= $escaper->escapeHtml(__('Wybrany punkt odbioru:')) ?></span>
+            <strong data-kkkonrad-pickup-name class="kkkonrad-pickup-point__value"></strong>
+        </div>
+        <button type="button"
+                data-kkkonrad-pickup-open
+                data-label-select="<?= $escaper->escapeHtmlAttr(__('Wybierz punkt odbioru')) ?>"
+                data-label-change="<?= $escaper->escapeHtmlAttr(__('Zmień punkt odbioru')) ?>"
+                class="action kkkonrad-pickup-point__button">
+            <?= $escaper->escapeHtml(__('Wybierz punkt odbioru')) ?>
+        </button>
+        <div data-kkkonrad-pickup-error class="kkkonrad-pickup-point__hint" hidden>
+            <?= $escaper->escapeHtml(__('Wybór punktu odbioru jest wymagany dla tej metody dostawy.')) ?>
+        </div>
+    </div>
+</template>
+
+<script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Kkkonrad_PickupPoint::js/pickup-point.js')) ?>" defer></script>

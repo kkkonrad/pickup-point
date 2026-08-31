@@ -1,0 +1,18 @@
+{
+    "quote_address": {
+        "column": {
+            "kk_pickup_point_code": true,
+            "kk_pickup_point_type": true,
+            "kk_pickup_point_name": true,
+            "kk_pickup_point_data": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "kk_pickup_point_code": true,
+            "kk_pickup_point_type": true,
+            "kk_pickup_point_name": true,
+            "kk_pickup_point_data": true
+        }
+    }
+}

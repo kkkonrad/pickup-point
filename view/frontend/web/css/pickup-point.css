@@ -1,0 +1,55 @@
+.kkkonrad-pickup-point {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #f8fafc;
+}
+
+.kkkonrad-pickup-point__selected {
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.kkkonrad-pickup-point__label {
+    margin-right: 5px;
+}
+
+.kkkonrad-pickup-point__value {
+    font-weight: 600;
+}
+
+.kkkonrad-pickup-point__button {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid #2563eb;
+    border-radius: 4px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.kkkonrad-pickup-point__button:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.kkkonrad-pickup-point__hint {
+    margin-top: 8px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* Wiersz tabeli metod dostawy, w którym osadzany jest panel (standardowy checkout). */
+.table-checkout-shipping-method .kkkonrad-pickup-point-row > td {
+    padding: 0 0 12px;
+    border-top: 0;
+}
+
+.table-checkout-shipping-method .kkkonrad-pickup-point-row .kkkonrad-pickup-point {
+    margin: 0;
+}

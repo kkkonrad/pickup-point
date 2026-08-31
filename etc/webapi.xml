@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!-- Zalogowany klient: koszyk pobierany z sesji. -->
+    <route url="/V1/kkkonrad-pickup/mine/point" method="PUT">
+        <service class="Kkkonrad\PickupPoint\Api\PickupPointManagementInterface" method="saveMine"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+    </route>
+    <!-- Gość: zamaskowany identyfikator koszyka w URL. -->
+    <route url="/V1/kkkonrad-pickup/guest-carts/:cartId/point" method="PUT">
+        <service class="Kkkonrad\PickupPoint\Api\PickupPointManagementInterface" method="saveForGuest"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>
