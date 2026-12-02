@@ -11,6 +11,10 @@ handle layoutu `fastcheckout_index_index` i samodzielny skrypt, bez edycji tamte
 > **Bez integracji z kurierem.** Nazwa, typ i kod punktu zapisują się na zamówieniu wyłącznie
 > informacyjnie. Nie są tworzone żadne przesyłki ani etykiety.
 
+| Metoda z wyborem punktu w checkoutcie | Mapa furgonetka.pl |
+|---|---|
+| ![Metoda dostawy z przyciskiem wyboru punktu](docs/images/checkout-method.png) | ![Mapa punktów](docs/images/map.png) |
+
 ## Co daje moduł
 
 - Przewoźnik **„Odbiór w punkcie"** (`kkkonrad_pickup`) z **trzema niezależnie
@@ -22,6 +26,19 @@ handle layoutu `fastcheckout_index_index` i samodzielny skrypt, bez edycji tamte
 - Wybór punktu **wymagany** – bez wskazania punktu klient nie przejdzie do płatności.
 - Wybrany punkt zapisywany na koszyku i przenoszony na zamówienie; widoczny w panelu admina
   w widoku zamówienia.
+
+## Jak używać
+
+1. Zarejestruj klienta mapy na https://furgonetka.pl/api/mapa i podaj domenę sklepu —
+   dostaniesz klucz API mapy (darmowy).
+2. **Stores → Configuration → Kkkonrad → Pickup Point:** włącz moduł, wklej klucz w
+   *Map API Key (global)*.
+3. Skonfiguruj metody, np. *Delivery Method 1* = „Paczkomat InPost”, cena 15, przewoźnik
+   `inpost`; *Delivery Method 2* = „ORLEN Paczka”, cena 16, przewoźnik `orlen`.
+4. Wyczyść cache. W checkoutcie klient wybiera metodę, klika **Wybierz punkt odbioru**,
+   wskazuje punkt na mapie — nazwa punktu pojawia się pod metodą. Bez punktu zamówienia
+   nie da się złożyć.
+5. Wybrany punkt widać w panelu w widoku zamówienia (**Sales → Orders → zamówienie**).
 
 ## Konfiguracja
 
@@ -70,6 +87,7 @@ Body: `{ "code": "...", "type": "...", "name": "...", "data": "<json>" }`.
 ## Instalacja
 
 ```bash
+git clone https://github.com/kkkonrad/pickup-point.git app/code/Kkkonrad/PickupPoint
 bin/magento module:enable Kkkonrad_PickupPoint
 bin/magento setup:upgrade
 bin/magento setup:di:compile          # dla trybu produkcyjnego
