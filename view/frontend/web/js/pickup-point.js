@@ -3,7 +3,8 @@
  * dla dwóch checkoutów, wykrywanych automatycznie:
  *
  *  - standardowy checkout Magento (KnockoutJS) – radio metod w #checkout-shipping-method-load,
- *  - Kkkonrad_Fastcheckout (Hyvä/Magewire) – radio name="shipping_method".
+ *  - Kkkonrad_Fastcheckout (Hyvä) – karty metod z radiem name="shipping_method"; obecne wersje
+ *    renderują natywny formularz #co-shipping-form, starsze (Magewire) pola data-wire-field.
  *
  * Panel z przyciskiem jest wstrzykiwany bezpośrednio przy wybranej metodzie dostawy: w standardowym
  * checkoucie jako dodatkowy wiersz tabeli tuż pod zaznaczoną metodą, w Fastcheckoutcie wewnątrz
@@ -70,16 +71,34 @@
         observeTarget: function () {
             return document.querySelector('.fc-left-wrapper') || document.getElementById('fastcheckout-checkout');
         },
+        // Obecny Fastcheckout renderuje natywny formularz #co-shipping-form; pola data-wire-field
+        // zostają dla starszych wersji opartych na Magewire.
         readAddress: function () {
+            var form = document.getElementById('co-shipping-form') || document;
+
             return {
-                city: fieldValue('[data-wire-field="city"]'),
-                street: fieldValue('[data-wire-field="street1"]'),
-                postcode: fieldValue('[data-wire-field="postcode"]')
+                city: fieldValue('[name="city"]', form) || fieldValue('[data-wire-field="city"]'),
+                street: fieldValue('[name="street[0]"]', form) || fieldValue('[data-wire-field="street1"]'),
+                postcode: fieldValue('[name="postcode"]', form) || fieldValue('[data-wire-field="postcode"]')
             };
         },
+        // Obecny Fastcheckout składa zamówienie przyciskiem (type="button") poza jakimkolwiek <form>,
+        // więc samo zdarzenie submit nie wystarcza. Faza capture na document wyprzedza jego handlery.
         bindSubmitGate: function (gate) {
+            document.addEventListener('click', function (event) {
+                var btn = event.target && event.target.closest
+                    ? event.target.closest('[data-fastcheckout-place-order], [data-fastcheckout-place-order-mobile],'
+                        + ' [data-fastcheckout-place-order-ssr], [data-fastcheckout-next-step-mobile]')
+                    : null;
+
+                if (btn) {
+                    gate(event);
+                }
+            }, true);
             document.addEventListener('submit', function (event) {
-                if (event.target && event.target.id === 'co-checkout-form') {
+                var id = event.target && event.target.id;
+
+                if (id === 'co-checkout-form' || id === 'co-shipping-method-form') {
                     gate(event);
                 }
             }, true);

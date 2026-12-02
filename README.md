@@ -5,7 +5,7 @@ Metody dostawy **do punktu odbioru** dla Magento 2 z darmową mapą
 
 Moduł jest niezależny – nie modyfikuje plików `Kkkonrad_Gus` ani `Kkkonrad_Fastcheckout`.
 Obsługuje **standardowy checkout Magento** (Luma/knockout) oraz **checkout Kkkonrad_Fastcheckout**
-(Hyvä/Magewire). Integracja z Fastcheckout jest w pełni nieinwazyjna – dokłada się przez własny
+(Hyvä). Integracja z Fastcheckout jest w pełni nieinwazyjna – dokłada się przez własny
 handle layoutu `fastcheckout_index_index` i samodzielny skrypt, bez edycji tamtego modułu.
 
 > **Bez integracji z kurierem.** Nazwa, typ i kod punktu zapisują się na zamówieniu wyłącznie
@@ -23,7 +23,9 @@ handle layoutu `fastcheckout_index_index` i samodzielny skrypt, bez edycji tamte
 - Mapa furgonetka.pl otwierana w checkoutcie; administrator wkleja klucz API mapy (globalny,
   z możliwością nadpisania per metoda) i wybiera, jacy przewoźnicy oraz jakie typy punktów
   mają być widoczne.
-- Wybór punktu **wymagany** – bez wskazania punktu klient nie przejdzie do płatności.
+- Wybór punktu **wymagany** – bez wskazania punktu klient nie złoży zamówienia. Blokuje to
+  checkout w przeglądarce, a niezależnie od niego serwer (zamówienie z metodą punktową bez
+  kodu punktu jest odrzucane przy składaniu; panel admina pominięty).
 - Wybrany punkt zapisywany na koszyku i przenoszony na zamówienie; widoczny w panelu admina
   w widoku zamówienia.
 
@@ -108,8 +110,9 @@ przez DOM (wzorzec sprawdzony w `Kkkonrad_Gus`), z automatycznym wykrywaniem che
 - Skrypt ma dwa adaptery:
   - **standardowy checkout** – radio w `#checkout-shipping-method-load`, przycisk „Następne"
     (`[data-role="opc-continue"]`), pola adresu z `#co-shipping-form`;
-  - **Fastcheckout** – radio `name="shipping_method"`, formularz `#co-checkout-form`,
-    pola `data-wire-field`.
+  - **Fastcheckout** – radio `name="shipping_method"` w kartach metod, pola adresu z natywnego
+    `#co-shipping-form` (dla starszych wersji na Magewire: `data-wire-field`), blokada na
+    przyciskach `[data-fastcheckout-place-order*]`.
 - Wybór metody punktowej → wstawienie panelu bezpośrednio przy zaznaczonej metodzie dostawy
   (standardowy checkout: dodatkowy wiersz `tr.kkkonrad-pickup-point-row` z `colspan` tuż pod
   wierszem metody; Fastcheckout: wewnątrz karty metody), otwarcie mapy (wycentrowanej na adresie),
@@ -125,7 +128,8 @@ skasowaniem, gdy `setShippingInformation` podmienia adres dostawy.
 - `Model/Carrier/PickupPoint.php` – przewoźnik i 3 metody.
 - `Model/Config.php` – odczyt konfiguracji per slot; `Model/Ui/ConfigProvider.php` – config mapy.
 - `Model/PickupPointManagement.php` + `etc/webapi.xml` – zapis punktu na koszyku (REST).
-- `Observer/CopyPickupToOrder.php` – przeniesienie punktu na zamówienie.
+- `Observer/CopyPickupToOrder.php` – przeniesienie punktu na zamówienie i serwerowa blokada
+  zamówienia bez punktu.
 - `Plugin/Checkout/PreservePickupPoint.php` – ochrona punktu na standardowym checkoucie.
 - `Block/PickupConfig.php` + `view/frontend/templates/pickup-config.phtml`
   + `view/frontend/web/js/pickup-point.js` – wspólny front dla obu checkoutów.
@@ -133,9 +137,8 @@ skasowaniem, gdy `setShippingInformation` podmienia adres dostawy.
 > **CSP:** skrypt mapy jest whitelistowany w `etc/csp_whitelist.xml`. Jeśli motyw Hyvä działa we
 > własnym trybie CSP „strict", dodaj `furgonetka.pl` również do konfiguracji CSP motywu.
 
-> **Uwaga (Hyvä bez checkoutu KO):** jeśli sklep na Hyvä nie ma zainstalowanego checkoutu KO ani
-> Luma Fallback Checkout, standardowy checkout Magento w ogóle się nie renderuje – wtedy działa
-> tylko integracja z Fastcheckoutem.
+> **Uwaga (Hyvä):** sam motyw Hyvä nie renderuje standardowego checkoutu Magento. Potrzebny jest
+> Kkkonrad_Fastcheckout (który renderuje natywny checkout w Hyvä) albo Luma Fallback Checkout.
 
 ## Poza zakresem
 
